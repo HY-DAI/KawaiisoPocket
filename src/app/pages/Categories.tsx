@@ -176,6 +176,7 @@ export function Categories() {
               <Button
                 className="rounded-full bg-gradient-to-r from-[#FFB6D9] to-[#D4ADFC] hover:opacity-90 shadow-lg"
                 size="icon"
+                onClick={() => setIsAddDialogOpen(true)}
               >
                 <Plus className="w-5 h-5" />
               </Button>

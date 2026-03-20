@@ -44,6 +44,11 @@ export function SettingsExtended() {
     icon: '💰',
     description: '',
   });
+  
+const PRESET_ICONS = [
+  '🍜', '🚗', '🎮', '💊', '🏠', '🛍️', '💰', '💼', '✨', '📚',
+  '🎬', '🎵', '⚽', '✈️', '🍕', '☕', '🎨', '🏋️', '🐕', '🌸',
+];
 
   const handleSaveBudget = () => {
     if (budgetEnabled) {
@@ -469,15 +474,24 @@ export function SettingsExtended() {
                       className="rounded-2xl mt-2"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="edit-wallet-icon">Icône (émoji)</Label>
-                    <Input
-                      id="edit-wallet-icon"
-                      value={walletForm.icon}
-                      onChange={(e) => setWalletForm({ ...walletForm, icon: e.target.value })}
-                      className="rounded-2xl mt-2"
-                    />
+
+                <div>
+                  <Label>Icône</Label>
+                  <div className="grid grid-cols-10 gap-2 mt-2">
+                    {PRESET_ICONS.map((icon) => (
+                      <button
+                        key={icon}
+                        type="button"
+                        className={`text-2xl p-2 rounded-xl hover:bg-accent transition-colors ${
+                          walletForm.icon === icon ? 'bg-accent ring-2 ring-primary' : ''
+                        }`}
+                        onClick={() => setWalletForm({ ...walletForm, icon })}
+                      >
+                        {icon}
+                      </button>
+                    ))}
                   </div>
+                </div>
                   <div>
                     <Label htmlFor="edit-wallet-color">Couleur</Label>
                     <div className="flex gap-2 mt-2">

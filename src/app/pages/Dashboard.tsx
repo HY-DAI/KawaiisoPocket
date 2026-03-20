@@ -51,23 +51,13 @@ export function Dashboard() {
       >
         {/* En-tête avec mascotte */}
         <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl mb-1">
-              Bonjour! 👋
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              {format(new Date(), 'MMMM yyyy', { locale: fr })}
-            </p>
-          </div>
+            <Card className="mb-6 border-none shadow-lg">
+              <CardContent className="p-4">
+                <WalletSelector />
+              </CardContent>
+            </Card>
           <MascotteKawaii mood={mascotMood} size="lg" />
         </div>
-
-        {/* Sélecteur de portefeuille */}
-        <Card className="mb-6 border-none shadow-lg">
-          <CardContent className="p-4">
-            <WalletSelector />
-          </CardContent>
-        </Card>
 
         {/* Alertes budget */}
         {isOverBudget && (
@@ -292,7 +282,6 @@ export function Dashboard() {
             animate={{ opacity: 1 }}
             className="text-center py-12"
           >
-            <MascotteKawaii mood="excited" size="lg" />
             <p className="mt-4 text-muted-foreground">
               Commencez à ajouter vos transactions!
             </p>
